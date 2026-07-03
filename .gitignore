@@ -1,0 +1,22 @@
+# Maven
+target/
+
+# TestNG Reports
+test-output/
+
+# Eclipse
+bin/
+.settings/
+.project
+.classpath
+
+# Compiled Java files
+*.class
+
+# Logs
+*.log
+
+# OS Files
+.DS_Store
+Thumbs.db
+desktop.ini
