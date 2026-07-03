@@ -22,9 +22,6 @@ public class BaseTest {
         options.addArguments("--disable-popup-blocking");
         options.addArguments("--remote-allow-origins=*");
 
-        // ❌ DO NOT add user-data-dir
-        // ❌ DO NOT add profile-directory
-
         driver = new ChromeDriver(options);
 
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));

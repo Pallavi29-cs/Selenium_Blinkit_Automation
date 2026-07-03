@@ -18,12 +18,19 @@ public class CartPage {
         wait = new WebDriverWait(driver, Duration.ofSeconds(20));
     }
 
-    // Green Cart Button
+ 
     By viewCart = By.xpath("//div[contains(@class,'CartButton__Button')]");
 
-    // Minus Button
     By minusButton = By.xpath("(//div[contains(@class,'AddToCart__AddMinusIcon')])[1]");
 
+    By cartItems = By.xpath("//div[contains(@class,'DefaultProductCard__Container')]");
+    
+    By totalAmount = By.xpath("//div[contains(@class,'CheckoutStrip__NetPriceText')]");
+    
+    By firstProductPrice = By.xpath("(//div[contains(@class,'DefaultProductCard__Price-sc')])[1]");
+    
+    
+    
     public void openCart() {
 
         wait.until(ExpectedConditions.visibilityOfElementLocated(viewCart));
@@ -33,7 +40,29 @@ public class CartPage {
 
         System.out.println("Cart Opened Successfully");
     }
+    
+    public int getCartItemCount() {
 
+        return driver.findElements(cartItems).size();
+
+    }
+    
+    public int getCartTotal() {
+
+        String total = driver.findElement(totalAmount).getText();
+
+        total = total.replace("₹", "").replace(",", "").trim();
+
+        return Integer.parseInt(total);
+    }
+    public int getFirstProductPrice() {
+
+        String price = driver.findElement(firstProductPrice).getText();
+
+        price = price.replace("₹", "").replace(",", "").trim();
+
+        return Integer.parseInt(price);   
+    }
     public void removeProduct() {
 
         wait.until(ExpectedConditions.elementToBeClickable(minusButton)).click();
